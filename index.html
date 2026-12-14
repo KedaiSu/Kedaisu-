@@ -892,7 +892,7 @@
                 </div>
                 <div class="channel-pill" data-channel="promo" onclick="selectChannel('promo')">
                   <div class="ch-name">Promo Shopee Campaign</div>
-                  <div class="ch-desc" id="chDescPromo">Komisi 22,78% + Voucher 47%</div>
+                  <div class="ch-desc" id="chDescPromo">Special Promo</div>
                 </div>
               </div>
             </div>
@@ -1386,7 +1386,10 @@
             <option value="a5">A5 / Lebar Ekstra (Sangat Besar)</option>
           </select>
         </div>
-        <button class="btn btn-primary btn-lg" onclick="window.print()">Print Struk Sekarang</button>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary" onclick="downloadReceiptImage('png')">Simpan Struk (.PNG)</button>
+          <button class="btn btn-outline" onclick="window.print()">Print Browser</button>
+                </div>
       </div>
 
       <div class="receipt-preview-stage">
