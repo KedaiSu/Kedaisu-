@@ -2101,9 +2101,18 @@
       }
       renderCart();
     }
-    
-    function updateCartNote(idx, val) {
-      cart[idx].note = val;
+      
+function updateCartQty(idx, delta) {
+  if (!cart[idx]) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) {
+    cart.splice(idx, 1);
+  }
+  renderCart();
+}
+
+function updateCartNote(idx, val) {
+  cart[idx].note = val;
     }
 
     function clearCart() {
