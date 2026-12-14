@@ -2647,39 +2647,202 @@ function updateCartNote(idx, val) {
 
       if (tx.payMethod === "Tunai") {
         drawPair("Tunai Diterima", formatRp(tx.cashReceived), "700 21px Arial, Helvetica, sans-serif", 30);
-        drawPair("Kembalian", formatRp(tx.changeDue), "900 22px Arial, Helvetica, sans-serif", 32);
-      }
-      drawDashedLine();
-
-      ctx.textAlign = "center";
-      ctx.font = "700 19px Arial, Helvetica, sans-serif";
-      footerLines.forEach(line => {
-        ctx.fillText(line, W / 2, y);
-        y += 25;
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const rawLines = String(text || "").split("\n");
+      const lines = [];
+      rawLines.forEach(raw => {
+        const words = raw.split(" ");
+        let current = "";
+        words.forEach(word => {
+          const test = current ? current + " " + word : word;
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = word;
+          }
+        });
+        if (current) lines.push(current);
       });
-      y += 10;
+      return lines;
+    }
 
-      const boxH = 122;
-      ctx.strokeStyle = "#000000";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(padX, y, innerW, boxH);
+    function downloadReceiptImage(format = "png") {
+      if (!currentReceiptTx) return;
+      const tx = currentReceiptTx;
+      const s = appState.settings;
 
-      ctx.textAlign = "left";
-      let qy = y + 12;
-      ctx.font = "900 18px Arial, Helvetica, sans-serif";
-      ctx.fillText("QUALITY CHECK PESANAN:", padX + 14, qy);
-      qy += 26;
-      ctx.font = "700 18px Arial, Helvetica, sans-serif";
-      ctx.fillText("[  ] Varian & Takaran Sesuai Resep", padX + 14, qy);
-      qy += 25;
-      ctx.fillText("[  ] Kemasan Sealed & Sticker Terpasang", padX + 14, qy);
-      qy += 25;
-      ctx.fillText("[  ] Sedotan / Sendok & Plastik Lengkap", padX + 14, qy);
+      const W = 576;
+      const padX = 16;
+      const innerW = W - padX * 2;
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
 
-      y += boxH + 22;
-      ctx.textAlign = "center";
-      ctx.font = "900 20px Arial, Helvetica, sans-serif";
-      ctx.fillText(`*** ${tx.receiptNo} ***`, W / 2, y);
+      const chLabel = tx.channel === "offline"
+        ? "OFFLINE / TAKE AWAY"
+        : (tx.channel === "shopee" ? "SHOPEEFOOD REGULER" : "SHOPEEFOOD PROMO");
+
+      function renderToCanvas(paint) {
+        if (paint) {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, W, canvas.height);
+          ctx.fillStyle = "#000000";
+          ctx.textBaseline = "top";
+        }
+
+        let y = 26;
+
+        const drawDashedLine = () => {
+          y += 8;
+          if (paint) {
+            ctx.save();
+            ctx.strokeStyle = "#000000";
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath();
+            ctx.moveTo(padX, y);
+            ctx.lineTo(W - padX, y);
+            ctx.stroke();
+            ctx.restore();
+          }
+          y += 16;
+        };
+
+        const drawPair = (left, right, font, stepY = 34) => {
+          ctx.font = font;
+          if (paint) {
+            ctx.textAlign = "left";
+            ctx.fillText(left, padX, y);
+            ctx.textAlign = "right";
+            ctx.fillText(right, W - padX, y);
+            ctx.textAlign = "left";
+          }
+          y += stepY;
+        };
+
+        ctx.textAlign = "center";
+        ctx.font = "900 38px Arial, Helvetica, sans-serif";
+        const storeNameLines = wrapCanvasText(ctx, (s.storeName || "KÉDAISU").toUpperCase(), innerW);
+        storeNameLines.forEach(line => {
+          if (paint) ctx.fillText(line, W / 2, y);
+          y += 44;
+        });
+
+        if (s.storeSub) {
+          ctx.font = "700 24px Arial, Helvetica, sans-serif";
+          if (paint) ctx.fillText(s.storeSub, W / 2, y);
+          y += 32;
+        }
+
+        ctx.font = "700 23px Arial, Helvetica, sans-serif";
+        const addrLines = wrapCanvasText(ctx, s.storeAddress || "", innerW);
+        addrLines.forEach(line => {
+          if (paint) ctx.fillText(line, W / 2, y);
+          y += 30;
+        });
+        ctx.textAlign = "left";
+        drawDashedLine();
+
+        drawPair("No. Struk", tx.receiptNo, "700 24px Arial, Helvetica, sans-serif", 34);
+        drawPair("Tanggal", `${tx.date} • ${tx.time}`, "700 24px Arial, Helvetica, sans-serif", 34);
+        drawPair("Pelanggan", tx.customer, "700 24px Arial, Helvetica, sans-serif", 34);
+        drawPair("Channel", chLabel, "700 24px Arial, Helvetica, sans-serif", 34);
+        drawPair("Pembayaran", tx.payMethod, "700 24px Arial, Helvetica, sans-serif", 34);
+        drawDashedLine();
+
+        tx.items.forEach((it, idx) => {
+          ctx.font = "900 29px Arial, Helvetica, sans-serif";
+          const titleLines = wrapCanvasText(ctx, `${idx + 1}. ${it.name}`, innerW);
+          titleLines.forEach(line => {
+            if (paint) ctx.fillText(line, padX, y);
+            y += 35;
+          });
+
+          if (it.variantName) {
+            ctx.font = "700 24px Arial, Helvetica, sans-serif";
+            if (paint) ctx.fillText(`Varian: ${it.variantName}`, padX, y);
+            y += 31;
+          }
+
+          drawPair(
+            `${it.qty} pcs × ${formatRp(it.unitPrice)}`,
+            formatRp(it.lineSubtotal),
+            "700 25px Arial, Helvetica, sans-serif",
+            34
+          );
+
+          if (it.note) {
+            ctx.font = "700 22px Arial, Helvetica, sans-serif";
+            const noteLines = wrapCanvasText(ctx, `Catatan: ${it.note}`, innerW);
+            noteLines.forEach(line => {
+              if (paint) ctx.fillText(line, padX, y);
+              y += 28;
+            });
+          }
+          y += 12;
+        });
+        drawDashedLine();
+
+        drawPair(`Total Item (${tx.totalCups} Item)`, formatRp(tx.subtotal), "700 25px Arial, Helvetica, sans-serif", 36);
+
+        if (tx.voucherNominal > 0) {
+          drawPair("Promo Voucher App", `- ${formatRp(tx.voucherNominal)}`, "700 25px Arial, Helvetica, sans-serif", 36);
+        }
+
+        y += 6;
+        if (paint) ctx.fillRect(padX, y, innerW, 4);
+        y += 14;
+        drawPair("TOTAL BAYAR", formatRp(tx.subtotal), "900 33px Arial, Helvetica, sans-serif", 42);
+        if (paint) ctx.fillRect(padX, y, innerW, 4);
+        y += 16;
+
+        if (tx.payMethod === "Tunai") {
+          drawPair("Tunai Diterima", formatRp(tx.cashReceived), "700 25px Arial, Helvetica, sans-serif", 35);
+          drawPair("Kembalian", formatRp(tx.changeDue), "900 26px Arial, Helvetica, sans-serif", 36);
+        }
+        drawDashedLine();
+
+        ctx.textAlign = "center";
+        ctx.font = "700 24px Arial, Helvetica, sans-serif";
+        const footerLines = wrapCanvasText(ctx, s.receiptFooter || "", innerW);
+        footerLines.forEach(line => {
+          if (paint) ctx.fillText(line, W / 2, y);
+          y += 31;
+        });
+        y += 12;
+
+        const boxH = 148;
+        if (paint) {
+          ctx.strokeStyle = "#000000";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(padX, y, innerW, boxH);
+
+          ctx.textAlign = "left";
+          let qy = y + 14;
+          ctx.font = "900 23px Arial, Helvetica, sans-serif";
+          ctx.fillText("QUALITY CHECK PESANAN:", padX + 12, qy);
+          qy += 32;
+          ctx.font = "700 22px Arial, Helvetica, sans-serif";
+          ctx.fillText("[  ] Varian & Takaran Sesuai Resep", padX + 12, qy);
+          qy += 30;
+          ctx.fillText("[  ] Kemasan Sealed & Sticker Terpasang", padX + 12, qy);
+          qy += 30;
+          ctx.fillText("[  ] Sedotan / Sendok & Plastik Lengkap", padX + 12, qy);
+        }
+
+        y += boxH + 24;
+        if (paint) {
+          ctx.textAlign = "center";
+          ctx.font = "900 25px Arial, Helvetica, sans-serif";
+          ctx.fillText(`*** ${tx.receiptNo} ***`, W / 2, y);
+        }
+        y += 32;
+        return y;
+      }
+
+      canvas.width = W;
+      canvas.height = renderToCanvas(false) + 20;
+      renderToCanvas(true);
 
       const isJpg = format === "jpg";
       const mime = isJpg ? "image/jpeg" : "image/png";
@@ -2690,8 +2853,8 @@ function updateCartNote(idx, val) {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-          }
-    
+      }
+      
     // =========================================================================
     // TAB 2: TRANSACTION HISTORY
     // =========================================================================
