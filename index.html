@@ -810,26 +810,66 @@
       }
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
       .app-shell {
         flex-direction: column;
       }
       .sidebar {
         width: 100%;
         height: auto;
-        position: static;
+        position: sticky;
+        top: 0;
+        z-index: 90;
+        padding: 10px 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      }
+      .brand-box {
+        padding: 0 2px 8px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .brand-title {
+        font-size: 17px;
+      }
+      .brand-jp {
+        font-size: 10.5px;
+        letter-spacing: 1px;
+        margin-top: 0;
       }
       .nav-list {
         flex-direction: row;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+      }
+      .nav-list::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-list li {
+        flex-shrink: 0;
       }
       .nav-btn {
         width: auto;
+        white-space: nowrap;
+        padding: 7px 12px;
+        font-size: 12.5px;
+      }
+      .sidebar-footer {
+        display: none;
+      }
+      .main-content {
+        padding: 14px 14px 28px;
       }
       .pos-layout {
         grid-template-columns: 1fr;
       }
     }
+
   </style>
 </head>
 <body>
