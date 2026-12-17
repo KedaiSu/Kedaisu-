@@ -129,286 +129,7 @@
       font-size: 12px;
       color: #b5aaa0;
     }
-
-    .main-content {
-      flex: 1;
-      padding: 24px 28px;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
-    .page-section {
-      display: none;
-    }
-
-    .page-section.active {
-      display: block;
-    }
-
-    .page-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .page-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .page-subtitle {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Buttons & Inputs */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent-primary);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--accent-primary-hover);
-    }
-
-    .btn-warm {
-      background: var(--accent-warm);
-      color: #fff;
-    }
-    .btn-warm:hover {
-      background: #73462d;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text-main);
-      border-color: var(--border-color);
-    }
-    .btn-outline:hover {
-      background: var(--bg-soft);
-    }
-
-    .btn-danger {
-      background: #fdf2f2;
-      color: var(--accent-danger);
-      border-color: #f3c6c6;
-    }
-    .btn-danger:hover {
-      background: #fbe4e4;
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 12.5px;
-    }
-
-    .btn-lg {
-      padding: 13px 20px;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    input, select, textarea {
-      font-family: inherit;
-      font-size: 13.5px;
-      padding: 9px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      background: #fff;
-      color: var(--text-main);
-      width: 100%;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px rgba(46, 90, 68, 0.12);
-    }
-
-    label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
     
-    /* Cards & KPI Grid */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--text-muted);
-    }
-
-    .kpi-value {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-top: 6px;
-    }
-
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .text-green { color: var(--accent-primary); }
-    .text-warm { color: var(--accent-warm); }
-    .text-amber { color: var(--accent-amber); }
-    .text-danger { color: var(--accent-danger); }
-
-    /* POS Split Layout */
-    .pos-layout {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .channel-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .channel-pill {
-      padding: 10px 12px;
-      border: 2px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      background: #fff;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-
-    .channel-pill.active {
-      border-color: var(--accent-primary);
-      background: #eef5f1;
-    }
-
-    .channel-pill .ch-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .channel-pill .ch-desc {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
-      gap: 12px;
-    }
-
-    .menu-item-card {
-      background: #fff;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-
-    .menu-item-card:hover {
-      border-color: var(--accent-primary);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .menu-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .menu-cat-tag {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: var(--bg-soft);
-      color: var(--text-muted);
-    }
-
-    .menu-var-badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: #eef5f1;
-      color: var(--accent-primary);
-    }
-
-    .menu-item-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .menu-item-price {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--accent-primary);
-    }
-
     .menu-item-meta {
       font-size: 11.5px;
       color: var(--text-muted);
@@ -442,135 +163,15 @@
       position: sticky;
       top: 20px;
     }
-
-    .cart-items-box {
-      max-height: 310px;
-      overflow-y: auto;
-      margin: 12px 0;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .cart-row {
-      padding: 10px 0;
-      border-bottom: 1px solid #f0ece5;
-    }
-
-    .cart-row:last-child {
-      border-bottom: none;
-    }
-
-    .cart-row-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cart-qty-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-soft);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cart-note-input {
-      margin-top: 6px;
-      padding: 5px 9px;
-      font-size: 12px;
-      background: #faf8f5;
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13.5px;
-      margin-bottom: 6px;
-    }
-
-    .summary-line.total {
-      font-size: 17px;
-      font-weight: 800;
-      padding-top: 8px;
-      margin-top: 8px;
-      border-top: 2px solid var(--text-main);
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    th {
-      background: var(--bg-sidebar);
-      color: #fff;
-      font-weight: 600;
-      text-align: left;
-      padding: 11px 12px;
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-color);
-      vertical-align: middle;
-    }
-
-    tr:nth-child(even) td {
-      background: #faf8f5;
-    }
-
-    .num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .badge-offline { background: #e6f2ec; color: #23533b; }
-    .badge-shopee { background: #fff0e6; color: #b54708; }
-    .badge-promo { background: #fde8e8; color: #9b1c1c; }
-    .badge-ok { background: #e6f2ec; color: #23533b; }
-    .badge-low { background: #fde8e8; color: #9b1c1c; }
-    .badge-manual { background: #fef3c7; color: #92400e; }
-
-    /* Form Grid */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
     
-    /* Variant editor box inside Menu Modal */
-    .variant-editor-card {
-      background: #faf8f5;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      margin-bottom: 10px;
-    }
+    .wallet-diff-box.ok { background: #e6f2ec; color: #23533b; }
+    .wallet-diff-box.warn { background: #fef3c7; color: #92400e; }
+    .wallet-diff-box.bad { background: #fde8e8; color: #9b1c1c; }
+
+    .badge-seabank { background: #e0f2fe; color: #075985; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-archive { background: #ece8e2; color: #6b6059; }
+    tr.row-archive td { opacity: 0.65; }
 
     /* Modal */
     .modal-backdrop {
@@ -608,7 +209,6 @@
       border-bottom: 1px solid var(--border-color);
       margin-bottom: 16px;
     }
-
     /* ==========================================================================
        RECEIPT STYLING (OPTIMAL UNTUK PRINTER THERMAL 58MM — TEBAL & JELAS)
        ========================================================================== */
@@ -649,7 +249,7 @@
       line-height: 1.25;
       text-transform: uppercase;
     }
-
+    
     .rcp-store-jp {
       font-size: 12px;
       font-weight: 700;
@@ -719,7 +319,7 @@
       font-weight: 700;
       margin-top: 2px;
     }
-
+    
     .rcp-totals {
       font-size: 13px;
       font-weight: 700;
@@ -793,7 +393,7 @@
         margin: 0 !important;
         font-family: Arial, Helvetica, sans-serif !important;
       }
-      #receiptPrintArea .rcp-store-name { font-size: 16px !important; font-weight: 900 !important; }
+        #receiptPrintArea .rcp-store-name { font-size: 16px !important; font-weight: 900 !important; }
       #receiptPrintArea .rcp-store-jp,
       #receiptPrintArea .rcp-store-sub { font-size: 11.5px !important; font-weight: 700 !important; }
       #receiptPrintArea .rcp-meta { font-size: 11.5px !important; font-weight: 700 !important; line-height: 1.5 !important; }
@@ -865,7 +465,8 @@
       .main-content {
         padding: 14px 14px 28px;
       }
-      .pos-layout {
+      .pos-layout,
+      .wallet-grid-2 {
         grid-template-columns: 1fr;
       }
     }
@@ -884,14 +485,15 @@
         <li><button class="nav-btn active" data-tab="tab-pos">1. Kasir & Cetak Struk</button></li>
         <li><button class="nav-btn" data-tab="tab-history">2. Riwayat Transaksi</button></li>
         <li><button class="nav-btn" data-tab="tab-finance">3. Pemasukan & Pengeluaran</button></li>
-        <li><button class="nav-btn" data-tab="tab-hpp">4. Varian, HPP & Menu</button></li>
+        <li><button class="nav-btn" data-tab="tab-wallet">4. CashFlow & Cek Malam</button></li>
+        <li><button class="nav-btn" data-tab="tab-hpp">5. Varian, HPP & Menu</button></li>
         <li>
           <button class="nav-btn" data-tab="tab-inventory">
-            5. Bahan Baku & Inventory
+            6. Bahan Baku & Inventory
             <span class="nav-badge" id="lowStockBadge" style="display:none;">0</span>
           </button>
         </li>
-        <li><button class="nav-btn" data-tab="tab-settings">6. Pengaturan & Backup</button></li>
+        <li><button class="nav-btn" data-tab="tab-settings">7. Pengaturan & Backup</button></li>
       </ul>
       <div class="sidebar-footer">
         <div>Data tersimpan otomatis di browser (LocalStorage).</div>
@@ -928,7 +530,7 @@
                 </div>
                 <div class="channel-pill" data-channel="shopee" onclick="selectChannel('shopee')">
                   <div class="ch-name">ShopeeFood Reguler</div>
-                  <div class="ch-desc" id="chDescShopee">Harga Online • Komisi 20%</div>
+                  <div class="ch-desc" id="chDescShopee">Harga Online • Komisi 25%</div>
                 </div>
                 <div class="channel-pill" data-channel="promo" onclick="selectChannel('promo')">
                   <div class="ch-name">Promo Shopee Campaign</div>
@@ -936,7 +538,7 @@
                 </div>
               </div>
             </div>
-
+            
             <div class="menu-grid" id="posMenuGrid"></div>
           </div>
 
@@ -1025,8 +627,7 @@
           </div>
         </div>
       </section>
-
-      <!-- ==================================================================
+            <!-- ==================================================================
            TAB 2: REKAP RIWAYAT TRANSAKSI
            ================================================================== -->
       <section id="tab-history" class="page-section">
@@ -1112,8 +713,7 @@
           </div>
         </div>
       </section>
-      
-      <!-- ==================================================================
+            <!-- ==================================================================
            TAB 3: REKAP PEMASUKAN & PENGELUARAN (BUKU KAS)
            ================================================================== -->
       <section id="tab-finance" class="page-section">
@@ -1183,7 +783,14 @@
               <input type="number" id="cfAmountInput" placeholder="Contoh: 55000" min="0" />
             </div>
           </div>
-          <div style="display:grid; grid-template-columns: 2fr auto; gap:12px; margin-top:12px; align-items:end;">
+          <div style="display:grid; grid-template-columns: minmax(170px, 1fr) 2fr auto; gap:12px; margin-top:12px; align-items:end;">
+            <div>
+              <label>Sumber / Kantong Dana</label>
+              <select id="cfSourceSelect">
+                <option value="Cash Fisik">Cash Fisik (Dompet)</option>
+                <option value="SeaBank Cair">SeaBank Cair (Rekening)</option>
+              </select>
+            </div>
             <div>
               <label>Keterangan Rinci</label>
               <input type="text" id="cfNoteInput" placeholder="Contoh: Beli Butter & Cokelat Chip untuk batch cookies" />
@@ -1191,8 +798,7 @@
             <button class="btn btn-primary" onclick="addCashflowEntry()">+ Simpan Catatan Kas</button>
           </div>
         </div>
-
-        <div class="card">
+                <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <h3 style="font-size:15.5px; font-weight:800;">Buku Kas & Mutasi Lengkap</h3>
             <select id="cfFilterType" style="width:auto;" onchange="renderFinance()">
@@ -1207,6 +813,7 @@
                 <tr>
                   <th>Tanggal</th>
                   <th>Sumber</th>
+                  <th>Kantong Dana</th>
                   <th>Kategori</th>
                   <th>Keterangan</th>
                   <th class="num">Pemasukan (+)</th>
@@ -1221,7 +828,212 @@
       </section>
 
       <!-- ==================================================================
-           TAB 4: VARIAN, RINCIAN HPP & MANAJEMEN MENU
+           TAB 4: CASHFLOW HARIAN & CEK MALAM (REKONSILIASI 3 KANTONG)
+           ================================================================== -->
+      <section id="tab-wallet" class="page-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">CashFlow Harian & Cek Malam</h1>
+            <p class="page-subtitle">Pisahkan Cash Fisik, SeaBank Cair, dan Pending Cair (ShopeeFood & QRIS) agar mudah dicocokkan tiap malam.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="exportWalletCSV()">Export Rekonsiliasi (.CSV)</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Cash Fisik (Dompet)</div>
+            <div class="kpi-value text-green" id="wlKpiCash">Rp 0</div>
+            <div class="kpi-sub" id="wlKpiCashSub">Awal: Rp 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">SeaBank Cair</div>
+            <div class="kpi-value" style="color:#075985;" id="wlKpiSea">Rp 0</div>
+            <div class="kpi-sub" id="wlKpiSeaSub">Awal: Rp 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending Cair (Shopee/QRIS)</div>
+            <div class="kpi-value text-amber" id="wlKpiPending">Rp 0</div>
+            <div class="kpi-sub" id="wlKpiPendingSub">ShopeeFood net + QRIS</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Posisi Kas</div>
+            <div class="kpi-value" id="wlKpiTotal">Rp 0</div>
+            <div class="kpi-sub" id="wlKpiFeeSub">Potongan / MDR: Rp 0</div>
+          </div>
+        </div>
+
+        <div class="wallet-grid-2">
+          <!-- Kotak Cek Malam -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <h3 style="font-size:15.5px; font-weight:800;">Cek Malam (Asli vs Catatan)</h3>
+              <button class="btn btn-outline btn-sm" onclick="resetWalletCheckInputs()">Reset Input</button>
+            </div>
+            <p class="page-subtitle" style="margin-bottom:12px;">Masukkan hitungan fisik dan saldo aplikasi saat tutup toko. Selisih otomatis terhitung.</p>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div>
+                <label>Uang Cash Fisik Asli (Rp)</label>
+                <input type="number" id="wlCheckCash" placeholder="Isi nominal uang di dompet..." oninput="updateWalletCheckDiff()" />
+                <div style="font-size:12px; margin-top:4px; font-weight:700;" id="wlDiffCash">Selisih Cash: -</div>
+              </div>
+              <div>
+                <label>Saldo SeaBank Asli (Rp)</label>
+                <input type="number" id="wlCheckSea" placeholder="Isi saldo aplikasi SeaBank..." oninput="updateWalletCheckDiff()" />
+                <div style="font-size:12px; margin-top:4px; font-weight:700;" id="wlDiffSea">Selisih SeaBank: -</div>
+              </div>
+              <div>
+                <label>Pending Shopee / QRIS di Aplikasi (Opsional)</label>
+                <input type="number" id="wlCheckPending" placeholder="Kosongkan jika tidak dicek" oninput="updateWalletCheckDiff()" />
+                <div style="font-size:12px; margin-top:4px; font-weight:700;" id="wlDiffPending">Selisih Pending: -</div>
+              </div>
+            </div>
+
+            <div class="wallet-diff-box" id="wlDiffTotalBox">
+              <span>Status Cek Malam</span>
+              <span id="wlDiffTotalText">Masukkan nominal asli untuk mencocokkan</span>
+            </div>
+          </div>
+
+          <!-- Kotak Cairkan Pending -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <h3 style="font-size:15.5px; font-weight:800;">Cairkan Pending (Settlement H+1)</h3>
+              <button class="btn btn-outline btn-sm" onclick="fillAllPending()">Isi Semua Pending</button>
+            </div>
+            <p class="page-subtitle" style="margin-bottom:12px;">Catat saat dana ShopeeFood/QRIS masuk ke SeaBank. Tidak menggandakan omzet penjualan.</p>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div>
+                <label>Tanggal Dana Cair</label>
+                <input type="date" id="wlSettleDate" />
+              </div>
+              <div class="form-grid">
+                <div>
+                  <label>Pending yang Ditutup (Rp)</label>
+                  <input type="number" id="wlSettlePending" min="0" placeholder="Contoh: 92250" oninput="previewSettlementDiff()" />
+                </div>
+                <div>
+                  <label>Riil Masuk SeaBank (Rp)</label>
+                  <input type="number" id="wlSettleReal" min="0" placeholder="Contoh: 92019" oninput="previewSettlementDiff()" />
+                </div>
+              </div>
+              <div>
+                <label>Keterangan Pencairan</label>
+                <input type="text" id="wlSettleNote" placeholder="Contoh: Cair Shopee Merchant Wallet (tgl 17)" />
+              </div>
+            </div>
+
+            <div class="wallet-diff-box" id="wlSettlePreviewBox">
+              <span>Selisih / MDR / Koreksi Tarif</span>
+              <span id="wlSettlePreviewText">Rp 0</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="submitSettlement()">Cairkan ke SeaBank</button>
+          </div>
+        </div>
+
+        <!-- Mutasi Manual Dompet -->
+        <div class="card" style="margin-bottom:18px;">
+          <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Mutasi Manual Dompet (Transfer Internal / Bunga / Koreksi)</h3>
+          <div class="form-grid">
+            <div>
+              <label>Tanggal</label>
+              <input type="date" id="wlMutDate" />
+            </div>
+            <div>
+              <label>Jenis Mutasi</label>
+              <select id="wlMutType">
+                <option value="withdraw">Tarik Tunai (SeaBank → Cash)</option>
+                <option value="deposit">Setor Tunai (Cash → SeaBank)</option>
+                <option value="seabank_in">Bunga / Receh SeaBank (+)</option>
+                <option value="cash_in">Talangan / Tambah Cash (+)</option>
+                <option value="seabank_topup">Talangan / Tambah SeaBank (+)</option>
+                <option value="cash_out">Koreksi Keluar Cash (-)</option>
+                <option value="seabank_out">Koreksi Keluar SeaBank (-)</option>
+              </select>
+            </div>
+             <div>
+              <label>Nominal (Rp)</label>
+              <input type="number" id="wlMutAmount" min="0" placeholder="Contoh: 50000" />
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: 2fr auto; gap:12px; margin-top:12px; align-items:end;">
+            <div>
+              <label>Keterangan</label>
+              <input type="text" id="wlMutNote" placeholder="Contoh: Tarik tunai untuk kembalian / Bunga harian SeaBank" />
+            </div>
+            <button class="btn btn-warm" onclick="addWalletMutation()">+ Simpan Mutasi</button>
+          </div>
+        </div>
+
+        <!-- Tabel Mutasi 3 Kantong -->
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 style="font-size:15.5px; font-weight:800;">Mutasi Lengkap 3 Kantong</h3>
+              <p style="font-size:12px; color:var(--text-muted);" id="wlCutoffInfoLabel">Menampilkan saldo awal dan mutasi aktif setelah tanggal cut-off.</p>
+            </div>
+            <select id="wlFilterScope" style="width:auto;" onchange="renderWallet()">
+              <option value="active">Aktif (Setelah Cut-Off)</option>
+              <option value="all">Semua (Termasuk Arsip)</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Sumber</th>
+                  <th>Keterangan</th>
+                  <th class="num">Cash Fisik (+/-)</th>
+                  <th class="num">SeaBank Cair (+/-)</th>
+                  <th class="num">Pending Cair (+/-)</th>
+                  <th class="num">Potongan / MDR</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="walletTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pengaturan Saldo Awal / Cut-Off -->
+        <div class="card">
+          <h3 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">Saldo Awal & Tanggal Cut-Off (Anti Double-Count)</h3>
+          <p class="page-subtitle" style="margin-bottom:12px;">Transaksi dan pengeluaran sampai dengan tanggal cut-off tidak dihitung ulang karena sudah termasuk di Saldo Awal di bawah.</p>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+            <input type="checkbox" id="wlUseCutoff" checked style="width:auto;" />
+            <label for="wlUseCutoff" style="margin:0; color:var(--text-main);">Hitung mutasi mulai <strong>setelah</strong> tanggal cut-off saja</label>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label>Tanggal Cut-Off (Tutup Buku)</label>
+              <input type="date" id="wlOpeningDate" />
+            </div>
+            <div>
+              <label>Saldo Awal Cash Fisik (Rp)</label>
+              <input type="number" id="wlOpeningCash" step="100" />
+            </div>
+            <div>
+              <label>Saldo Awal SeaBank Cair (Rp)</label>
+              <input type="number" id="wlOpeningSea" step="1" />
+            </div>
+            <div>
+              <label>Saldo Awal Pending Cair (Rp)</label>
+              <input type="number" id="wlOpeningPending" step="1" />
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <span style="font-size:12px; color:var(--text-muted);">Catatan 17 Des: Cash Rp 46.000 • SeaBank Rp 32.504 • Pending Rp 92.250 (est. ShopeeFood 79.000 × 75% + QRIS 33.000).</span>
+            <button class="btn btn-primary" onclick="saveWalletOpening()">Simpan Saldo Awal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 5: VARIAN, RINCIAN HPP & MANAJEMEN MENU
            ================================================================== -->
       <section id="tab-hpp" class="page-section">
         <div class="page-header">
@@ -1248,7 +1060,7 @@
                   <th class="num">HPP Final</th>
                   <th class="num">Offline</th>
                   <th class="num">Laba Off</th>
-                  <th class="num">Shopee 20%</th>
+                  <th class="num" id="hppShopeeTh">Shopee 25%</th>
                   <th class="num">Laba Shp</th>
                   <th class="num">Promo</th>
                   <th class="num">Laba Prm</th>
@@ -1259,8 +1071,7 @@
             </table>
           </div>
         </div>
-
-        <div class="card" id="recipeDetailCard">
+                <div class="card" id="recipeDetailCard">
           <h3 style="font-size:16px; font-weight:800; margin-bottom:6px;" id="recipeDetailTitle">Klik tombol "Rincian" pada baris produk/varian di atas untuk melihat breakdown HPP per gram</h3>
           <p class="page-subtitle" id="recipeDetailSub">Anda juga dapat langsung mengedit harga bahan baku atau mengubah HPP manual per varian.</p>
           <div class="table-wrap" id="recipeDetailBody"></div>
@@ -1343,8 +1154,7 @@
               </div>
             </div>
           </div>
-
-          <div class="card">
+                    <div class="card">
             <h3 style="font-size:16px; font-weight:800; margin-bottom:14px;">Parameter HPP, Komisi Shopee & CapEx</h3>
             <div style="display:flex; flex-direction:column; gap:12px;">
               <div>
@@ -1437,7 +1247,7 @@
       </div>
     </div>
   </div>
-
+  
   <!-- ========================================================================
        MODAL: RESTOCK INVENTORY
        ======================================================================== -->
@@ -1460,6 +1270,13 @@
         <div style="display:flex; align-items:center; gap:8px;">
           <input type="checkbox" id="restockRecordExpense" checked style="width:auto;" />
           <label for="restockRecordExpense" style="margin:0; color:var(--text-main);">Catat otomatis ke Pengeluaran Buku Kas</label>
+        </div>
+        <div>
+          <label>Sumber Dana Belanja Restock</label>
+          <select id="restockSourceFund">
+            <option value="Cash Fisik">Cash Fisik (Dompet)</option>
+            <option value="SeaBank Cair">SeaBank Cair (Rekening)</option>
+          </select>
         </div>
         <button class="btn btn-primary" onclick="submitRestock()">Simpan Penambahan Stok</button>
       </div>
@@ -1525,7 +1342,7 @@
       </div>
     </div>
   </div>
-
+  
   <!-- ========================================================================
        MODAL: TAMBAH BAHAN BAKU / KEMASAN BARU
        ======================================================================== -->
@@ -1629,7 +1446,7 @@
       <button class="btn btn-primary btn-lg" style="width:100%;" onclick="saveMenuForm()">Simpan Menu, Varian & HPP</button>
     </div>
   </div>
-
+  
   <!-- ========================================================================
        MODAL: EDIT CEPAT HPP PER VARIAN
        ======================================================================== -->
@@ -1676,10 +1493,11 @@
         receiptFooter: "Terima kasih sudah memesan di Kedaisu!\nPaling nikmat dinikmati segera.",
         receiptSize: "80mm",
         overheadPct: 10,
-        shopeeCommPct: 20,
+        shopeeCommPct: 25,
         promoAdPct: 2.78,
         voucherSharePct: 47,
-        capexTarget: 259100
+        capexTarget: 259100,
+        commMigrated25: true
       },
       inventory: [
         { id: "UHT", name: "Susu UHT Full Cream (1L)", category: "Bahan Baku", buyPrice: 21500, packQty: 1000, unit: "gr", stock: 3000, minStock: 1000 },
@@ -1714,7 +1532,7 @@
           variants: [
             { id: "m1_v1", name: "Reguler (Standard)", priceOffline: 18000, priceShopee: 23000, pricePromo: 26000, recipeMultiplier: 1, manualHPP: null },
             { id: "m1_v2", name: "Strong / Extra Kopi", priceOffline: 20000, priceShopee: 25000, pricePromo: 28000, recipeMultiplier: 1.15, manualHPP: null }
-          ],
+              ],
           recipe: [
             { itemId: "KOPI", qty: 4 },
             { itemId: "CREAM", qty: 20 },
@@ -1803,7 +1621,7 @@
             { itemId: "PKG_COV", qty: 1 },
             { itemId: "PKG_STR", qty: 1 }
           ]
-        },
+            },
         {
           id: "m6",
           name: "Thai Green Tea",
@@ -1890,34 +1708,72 @@
           type: "out",
           category: "Investasi Alat (CapEx)",
           amount: 259100,
+          sourceFund: "SeaBank Cair",
           note: "Modal alat awal: Printer resi (Rp 187.100) + 5 Botol Sauce (Rp 72.000)"
         }
-      ]
+      ],
+      walletConfig: {
+        openingDate: "2026-12-17",
+        openingCash: 46000,
+        openingSeaBank: 32504,
+        openingPending: 92250,
+        useCutoff: true
+      },
+      walletLedger: []
     };
 
     let appState = loadState();
     let activeChannel = "offline";
     let cart = []; // { menuId, variantId, qty, note }
     let currentReceiptTx = null;
-
-    function loadState() {
+        function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          normalizeMenus(parsed);
+          normalizeState(parsed);
           return parsed;
         }
         const legacy = localStorage.getItem(LEGACY_KEY);
         if (legacy) {
           const parsed = JSON.parse(legacy);
-          normalizeMenus(parsed);
+          normalizeState(parsed);
           return parsed;
         }
       } catch (e) {
         console.error("Failed reading storage", e);
       }
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function normalizeState(stateObj) {
+      if (!stateObj) return;
+      normalizeMenus(stateObj);
+      if (!stateObj.settings) {
+        stateObj.settings = JSON.parse(JSON.stringify(DEFAULT_STATE.settings));
+      }
+      // Migrasi satu kali dari 20% -> 25% tanpa mengubah riwayat transaksi lama
+      if (!stateObj.settings.commMigrated25) {
+        if (Number(stateObj.settings.shopeeCommPct) === 20) {
+          stateObj.settings.shopeeCommPct = 25;
+        }
+        stateObj.settings.commMigrated25 = true;
+      }
+      if (!Array.isArray(stateObj.transactions)) {
+        stateObj.transactions = [];
+      }
+      if (!Array.isArray(stateObj.cashflow)) {
+        stateObj.cashflow = [];
+      }
+      stateObj.cashflow.forEach(c => {
+        if (!c.sourceFund) c.sourceFund = "Cash Fisik";
+      });
+      if (!stateObj.walletConfig) {
+        stateObj.walletConfig = JSON.parse(JSON.stringify(DEFAULT_STATE.walletConfig));
+      }
+      if (!Array.isArray(stateObj.walletLedger)) {
+        stateObj.walletLedger = [];
+      }
     }
 
     function normalizeMenus(stateObj) {
@@ -1945,9 +1801,32 @@
     // =========================================================================
     // FORMATTERS & HPP ENGINE (SUPPORT VARIANTS + AUTO/MANUAL HPP)
     // =========================================================================
+    function getLocalDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function formatRp(num) {
       const val = Math.round(Number(num) || 0);
-      return "Rp " + val.toLocaleString("id-ID");
+      const sign = val < 0 ? "-" : "";
+      return `${sign}Rp ${Math.abs(val).toLocaleString("id-ID")}`;
+    }
+
+    function formatRpSigned(num) {
+      const val = Math.round(Number(num) || 0);
+      if (val === 0) return "-";
+      return (val > 0 ? "+ " : "- ") + "Rp " + Math.abs(val).toLocaleString("id-ID");
     }
 
     function formatRpDec(num) {
@@ -2008,8 +1887,7 @@
         breakdown
       };
     }
-
-    // =========================================================================
+        // =========================================================================
     // NAVIGATION
     // =========================================================================
     document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -2029,6 +1907,7 @@
       renderCart();
       renderHistory();
       renderFinance();
+      renderWallet();
       renderHPPTable();
       renderInventoryTable();
       loadSettingsForm();
@@ -2064,19 +1943,22 @@
       });
       const badge = document.getElementById("cartChannelBadge");
       const promoBox = document.getElementById("promoVoucherBox");
+      const paySel = document.getElementById("payMethodSelect");
       if (ch === "offline") {
         badge.className = "badge badge-offline";
         badge.textContent = "OFFLINE";
         promoBox.style.display = "none";
+        if (paySel.value === "Saldo ShopeeFood") paySel.value = "Tunai";
       } else if (ch === "shopee") {
         badge.className = "badge badge-shopee";
         badge.textContent = `SHOPEE (${appState.settings.shopeeCommPct}%)`;
         promoBox.style.display = "none";
+        paySel.value = "Saldo ShopeeFood";
       } else {
         badge.className = "badge badge-promo";
         badge.textContent = "PROMO CAMPAIGN";
         promoBox.style.display = "block";
-        document.getElementById("payMethodSelect").value = "Saldo ShopeeFood";
+        paySel.value = "Saldo ShopeeFood";
       }
       renderPOSMenu();
       renderCart();
@@ -2155,8 +2037,7 @@
           </div>
         `;
       }).join("");
-
-      document.getElementById("variantPickerModal").classList.add("open");
+          document.getElementById("variantPickerModal").classList.add("open");
     }
 
     function selectVariantFromModal(menuId, variantId) {
@@ -2314,8 +2195,8 @@ function updateCartNote(idx, val) {
         document.getElementById("sumPlatformFee").textContent = `- ${formatRp(calc.platformFee)}`;
         rowVcr.style.display = "flex";
         document.getElementById("sumVoucherFee").textContent = `- ${formatRp(calc.voucherBurden)}`;
-      }
-
+    }
+    
       const payMethod = document.getElementById("payMethodSelect").value;
       const cashBox = document.getElementById("cashTenderBox");
       const changeRow = document.getElementById("rowChangeDue");
@@ -2353,7 +2234,7 @@ function updateCartNote(idx, val) {
       }
 
       const now = new Date();
-      const dateStr = now.toISOString().slice(0, 10);
+      const dateStr = getLocalDateStr(now);
       const timeStr = now.toTimeString().slice(0, 5);
       const receiptNo = "KDS-" + now.getFullYear().toString().slice(-2) +
         String(now.getMonth() + 1).padStart(2, "0") +
@@ -2528,7 +2409,7 @@ function updateCartNote(idx, val) {
       });
       return lines;
     }
-
+    
     function downloadReceiptImage(format = "png") {
       if (!currentReceiptTx) return;
       const tx = currentReceiptTx;
@@ -2715,9 +2596,8 @@ function updateCartNote(idx, val) {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      }
-      
-    // =========================================================================
+    }
+      // =========================================================================
     // TAB 2: TRANSACTION HISTORY
     // =========================================================================
     function renderHistory() {
@@ -2761,7 +2641,7 @@ function updateCartNote(idx, val) {
 
       tbody.innerHTML = filtered.map(tx => {
         const badgeCls = tx.channel === "offline" ? "badge-offline" : (tx.channel === "shopee" ? "badge-shopee" : "badge-promo");
-        const chName = tx.channel === "offline" ? "Offline" : (tx.channel === "shopee" ? "Shopee 20%" : "Promo Shopee");
+        const chName = tx.channel === "offline" ? "Offline" : (tx.channel === "shopee" ? `Shopee ${tx.commPct || 20}%` : "Promo Shopee");
         const itemSummary = tx.items.map(i => `${i.name}${i.variantName ? " [" + i.variantName + "]" : ""} (${i.qty})`).join(", ");
         const ded = tx.platformFee + tx.voucherBurden;
         return `
@@ -2837,14 +2717,15 @@ function updateCartNote(idx, val) {
       ]);
       downloadCSV("Riwayat_Transaksi_Kedaisu.csv", headers, rows);
     }
-
+    
     // =========================================================================
     // TAB 3: FINANCE & CASHFLOW (PEMASUKAN & PENGELUARAN)
     // =========================================================================
     function addCashflowEntry() {
       const type = document.getElementById("cfTypeSelect").value;
-      const date = document.getElementById("cfDateInput").value || new Date().toISOString().slice(0, 10);
+      const date = document.getElementById("cfDateInput").value || getLocalDateStr();
       const category = document.getElementById("cfCategorySelect").value;
+      const sourceFund = document.getElementById("cfSourceSelect").value || "Cash Fisik";
       const amount = Number(document.getElementById("cfAmountInput").value) || 0;
       const note = document.getElementById("cfNoteInput").value.trim();
 
@@ -2857,6 +2738,7 @@ function updateCartNote(idx, val) {
         id: "cf_" + Date.now(),
         date,
         type,
+        sourceFund,
         category,
         amount,
         note: note || category
@@ -2865,14 +2747,29 @@ function updateCartNote(idx, val) {
       document.getElementById("cfAmountInput").value = "";
       document.getElementById("cfNoteInput").value = "";
       saveState();
-      renderFinance();
+      refreshAllViews();
     }
 
     function deleteCashflowEntry(cfId) {
       if (!confirm("Hapus catatan kas ini?")) return;
       appState.cashflow = appState.cashflow.filter(c => c.id !== cfId);
       saveState();
-      renderFinance();
+      refreshAllViews();
+    }
+
+    function getTxFundLabel(tx) {
+      if (tx.channel === "shopee" || tx.channel === "promo" || tx.payMethod === "Saldo ShopeeFood") {
+        return "Pending Cair (Shopee)";
+      }
+      if (tx.payMethod === "QRIS") return "Pending Cair (QRIS)";
+      if (tx.payMethod === "Transfer Bank") return "SeaBank Cair";
+      return "Cash Fisik";
+    }
+
+    function getFundBadgeClass(label) {
+      if (String(label).includes("SeaBank")) return "badge-seabank";
+      if (String(label).includes("Pending")) return "badge-pending";
+      return "badge-offline";
     }
 
     function renderFinance() {
@@ -2900,6 +2797,7 @@ function updateCartNote(idx, val) {
           isPos: true,
           date: tx.date,
           source: "POS Kasir",
+          sourceFund: getTxFundLabel(tx),
           category: tx.channel === "offline" ? "Penjualan Offline" : "Penjualan ShopeeFood",
           note: `${tx.receiptNo} — ${tx.customer} (${tx.totalCups} item)`,
           inAmount: tx.netReceived,
@@ -2910,6 +2808,7 @@ function updateCartNote(idx, val) {
           isPos: false,
           date: c.date,
           source: "Input Manual",
+          sourceFund: c.sourceFund || "Cash Fisik",
           category: c.category,
           note: c.note,
           inAmount: c.type === "in" ? c.amount : 0,
@@ -2926,16 +2825,17 @@ function updateCartNote(idx, val) {
 
       const tbody = document.getElementById("cashflowTableBody");
       if (shown.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">Belum ada mutasi kas.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted);">Belum ada mutasi kas.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = shown.map(row => `
         <tr>
-          <td>${row.date}</td>
-          <td><span class="badge ${row.isPos ? "badge-offline" : "badge-shopee"}">${row.source}</span></td>
-          <td><strong>${row.category}</strong></td>
-          <td>${row.note}</td>
+          <td>${escapeHtml(row.date)}</td>
+          <td><span class="badge ${row.isPos ? "badge-offline" : "badge-shopee"}">${escapeHtml(row.source)}</span></td>
+          <td><span class="badge ${getFundBadgeClass(row.sourceFund)}">${escapeHtml(row.sourceFund)}</span></td>
+          <td><strong>${escapeHtml(row.category)}</strong></td>
+          <td>${escapeHtml(row.note)}</td>
           <td class="num text-green"><strong>${row.inAmount > 0 ? formatRp(row.inAmount) : "-"}</strong></td>
           <td class="num text-danger"><strong>${row.outAmount > 0 ? formatRp(row.outAmount) : "-"}</strong></td>
           <td>
@@ -2948,24 +2848,460 @@ function updateCartNote(idx, val) {
       `).join("");
     }
 
+    function csvCell(v) {
+      return `"${String(v ?? "").replace(/"/g, '""')}"`;
+    }
+
     function exportCashflowCSV() {
-      const headers = ["Tanggal", "Sumber", "Kategori", "Keterangan", "Pemasukan_Rp", "Pengeluaran_Rp"];
+      const headers = ["Tanggal", "Sumber", "Kantong_Dana", "Kategori", "Keterangan", "Pemasukan_Rp", "Pengeluaran_Rp"];
       const rows = [
         ...appState.transactions.map(tx => [
-          tx.date, "POS Kasir", tx.channel, `"${tx.receiptNo} - ${tx.customer}"`, Math.round(tx.netReceived), 0
+          tx.date, "POS Kasir", csvCell(getTxFundLabel(tx)), tx.channel, csvCell(`${tx.receiptNo} - ${tx.customer}`), Math.round(tx.netReceived), 0
         ]),
         ...appState.cashflow.map(c => [
-          c.date, "Input Manual", `"${c.category}"`, `"${c.note}"`, c.type === "in" ? Math.round(c.amount) : 0, c.type === "out" ? Math.round(c.amount) : 0
+          c.date, "Input Manual", csvCell(c.sourceFund || "Cash Fisik"), csvCell(c.category), csvCell(c.note), c.type === "in" ? Math.round(c.amount) : 0, c.type === "out" ? Math.round(c.amount) : 0
         ])
       ];
       downloadCSV("Rekap_Pemasukan_Pengeluaran_Kedaisu.csv", headers, rows);
     }
+        // =========================================================================
+    // TAB 4: CASHFLOW HARIAN & CEK MALAM (REKONSILIASI 3 KANTONG)
+    // =========================================================================
+    function isWalletActiveDate(dateStr) {
+      const cfg = appState.walletConfig || DEFAULT_STATE.walletConfig;
+      if (!cfg.useCutoff || !cfg.openingDate) return true;
+      return String(dateStr || "") > String(cfg.openingDate);
+    }
+
+    function computeWalletState() {
+      const cfg = appState.walletConfig || DEFAULT_STATE.walletConfig;
+      let cashBal = Number(cfg.openingCash) || 0;
+      let seaBal = Number(cfg.openingSeaBank) || 0;
+      let pendBal = Number(cfg.openingPending) || 0;
+      let feeTotal = 0;
+
+      let cashIn = 0, cashOut = 0;
+      let seaIn = 0, seaOut = 0;
+      let pendIn = 0, pendSettled = 0;
+
+      const entries = [];
+
+      // 1. Transaksi POS (otomatis terhubung ke Tab 1 & Tab 2)
+      (appState.transactions || []).forEach(tx => {
+        const active = isWalletActiveDate(tx.date);
+        const net = Number(tx.netReceived) || 0;
+        const txFee = (Number(tx.platformFee) || 0) + (Number(tx.voucherBurden) || 0);
+        let dCash = 0, dSea = 0, dPend = 0, dFee = txFee;
+        let label = "POS Offline";
+
+        if (tx.channel === "shopee" || tx.channel === "promo" || tx.payMethod === "Saldo ShopeeFood") {
+          dPend = net;
+          label = tx.channel === "promo" ? "POS Promo Shopee" : `POS Shopee ${tx.commPct || 20}%`;
+        } else if (tx.payMethod === "QRIS") {
+          dPend = net;
+          label = "POS QRIS";
+        } else if (tx.payMethod === "Transfer Bank") {
+          dSea = net;
+          label = "POS Transfer";
+        } else {
+          dCash = net;
+          label = "POS Tunai";
+        }
+
+        if (active) {
+          cashBal += dCash; seaBal += dSea; pendBal += dPend; feeTotal += dFee;
+          if (dCash > 0) cashIn += dCash;
+          if (dSea > 0) seaIn += dSea;
+          if (dPend > 0) pendIn += dPend;
+        }
+
+        entries.push({
+          id: tx.id,
+          kind: "pos",
+          date: tx.date,
+          source: label,
+          note: `${tx.receiptNo} — ${tx.customer} (Kotor ${formatRp(tx.subtotal)})`,
+          dCash, dSea, dPend, dFee,
+          active,
+          sortKey: `${tx.date} ${tx.time || "00:00"}_${tx.id}`
+        });
+      });
+
+      // 2. Arus kas manual dari Tab 3 (termasuk restock otomatis)
+      (appState.cashflow || []).forEach(c => {
+        const active = isWalletActiveDate(c.date);
+        const amt = Number(c.amount) || 0;
+        const signed = c.type === "in" ? amt : -amt;
+        const isSea = (c.sourceFund || "Cash Fisik") === "SeaBank Cair";
+        const dCash = isSea ? 0 : signed;
+        const dSea = isSea ? signed : 0;
+
+        if (active) {
+          cashBal += dCash; seaBal += dSea;
+          if (dCash > 0) cashIn += dCash;
+          if (dCash < 0) cashOut += Math.abs(dCash);
+          if (dSea > 0) seaIn += dSea;
+          if (dSea < 0) seaOut += Math.abs(dSea);
+        }
+
+        entries.push({
+          id: c.id,
+          kind: "cashflow",
+          date: c.date,
+          source: isSea ? "Buku Kas (SeaBank)" : "Buku Kas (Cash)",
+          note: `${c.category} — ${c.note}`,
+          dCash, dSea, dPend: 0, dFee: 0,
+          active,
+          sortKey: `${c.date} 12:00_${c.id}`
+        });
+      });
+
+      // 3. Settlement & mutasi internal dompet
+      (appState.walletLedger || []).forEach(w => {
+        const active = isWalletActiveDate(w.date);
+        let dCash = 0, dSea = 0, dPend = 0, dFee = 0;
+        let source = "Mutasi Dompet";
+
+        if (w.type === "settlement") {
+          const pendAmt = Number(w.pendingClosed) || 0;
+          const realAmt = Number(w.realReceived) || 0;
+          dPend = -pendAmt;
+          dSea = realAmt;
+          dFee = pendAmt - realAmt; // + = MDR/potongan, - = koreksi tarif lebih rendah
+          source = "Cair Pending";
+        } else if (w.type === "withdraw") {
+          const amt = Number(w.amount) || 0;
+          dSea = -amt; dCash = amt; source = "Tarik Tunai";
+        } else if (w.type === "deposit") {
+          const amt = Number(w.amount) || 0;
+          dCash = -amt; dSea = amt; source = "Setor Tunai";
+        } else if (w.type === "seabank_in") {
+          dSea = Number(w.amount) || 0; source = "Bunga SeaBank";
+        } else if (w.type === "cash_in") {
+          dCash = Number(w.amount) || 0; source = "Tambah Cash";
+        } else if (w.type === "seabank_topup") {
+          dSea = Number(w.amount) || 0; source = "Tambah SeaBank";
+        } else if (w.type === "cash_out") {
+          dCash = -(Number(w.amount) || 0); source = "Koreksi Cash";
+        } else if (w.type === "seabank_out") {
+          dSea = -(Number(w.amount) || 0); source = "Koreksi SeaBank";
+        }
+
+        if (active) {
+          cashBal += dCash; seaBal += dSea; pendBal += dPend; feeTotal += dFee;
+          if (dCash > 0) cashIn += dCash;
+          if (dCash < 0) cashOut += Math.abs(dCash);
+          if (dSea > 0) seaIn += dSea;
+          if (dSea < 0) seaOut += Math.abs(dSea);
+          if (dPend < 0) pendSettled += Math.abs(dPend);
+        }
+
+        entries.push({
+          id: w.id,
+          kind: "wallet",
+          date: w.date,
+          source,
+          note: w.note || source,
+          dCash, dSea, dPend, dFee,
+          active,
+          sortKey: `${w.date} 23:00_${w.id}`
+        });
+      });
+
+      entries.sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+
+      return {
+        cfg, cashBal, seaBal, pendBal, totalBal: cashBal + seaBal + pendBal,
+        feeTotal, cashIn, cashOut, seaIn, seaOut, pendIn, pendSettled, entries
+      };
+    }
+
+    function renderWallet() {
+      const ws = computeWalletState();
+      const cfg = ws.cfg;
+
+      document.getElementById("wlKpiCash").textContent = formatRp(ws.cashBal);
+      document.getElementById("wlKpiCashSub").textContent =
+        `Awal ${formatRp(cfg.openingCash)} • Masuk +${formatRp(ws.cashIn)} • Keluar -${formatRp(ws.cashOut)}`;
+
+      document.getElementById("wlKpiSea").textContent = formatRp(ws.seaBal);
+      document.getElementById("wlKpiSeaSub").textContent =
+        `Awal ${formatRp(cfg.openingSeaBank)} • Masuk +${formatRp(ws.seaIn)} • Keluar -${formatRp(ws.seaOut)}`;
+
+      document.getElementById("wlKpiPending").textContent = formatRp(ws.pendBal);
+      document.getElementById("wlKpiPendingSub").textContent =
+        `Awal ${formatRp(cfg.openingPending)} • Baru +${formatRp(ws.pendIn)} • Cair -${formatRp(ws.pendSettled)}`;
+
+      document.getElementById("wlKpiTotal").textContent = formatRp(ws.totalBal);
+      document.getElementById("wlKpiFeeSub").textContent =
+        ws.feeTotal >= 0
+          ? `Potongan / MDR tercatat: ${formatRp(ws.feeTotal)}`
+          : `Koreksi tarif lebih rendah: ${formatRp(ws.feeTotal)}`;
+          // Sync opening config inputs (avoid overwriting only if user hasn't just opened? safe on tab refresh)
+      document.getElementById("wlUseCutoff").checked = Boolean(cfg.useCutoff);
+      document.getElementById("wlOpeningDate").value = cfg.openingDate || "";
+      document.getElementById("wlOpeningCash").value = cfg.openingCash ?? 0;
+      document.getElementById("wlOpeningSea").value = cfg.openingSeaBank ?? 0;
+      document.getElementById("wlOpeningPending").value = cfg.openingPending ?? 0;
+
+      document.getElementById("wlCutoffInfoLabel").textContent = cfg.useCutoff && cfg.openingDate
+        ? `Saldo awal per ${cfg.openingDate}. Hanya mutasi setelah ${cfg.openingDate} yang ditambahkan ke saldo aktif.`
+        : "Mode hitung semua: seluruh transaksi dan pengeluaran ditambahkan ke saldo awal.";
+
+      const scope = document.getElementById("wlFilterScope").value;
+      const shown = ws.entries.filter(e => scope === "all" || e.active);
+
+      const openingRow = `
+        <tr style="background:#eef5f1;">
+          <td><strong>${escapeHtml(cfg.openingDate || "-")}</strong></td>
+          <td><span class="badge badge-offline">Saldo Awal</span></td>
+          <td><strong>Posisi penutupan ${escapeHtml(cfg.openingDate || "awal")}</strong></td>
+          <td class="num"><strong>${formatRp(cfg.openingCash)}</strong></td>
+          <td class="num"><strong>${formatRp(cfg.openingSeaBank)}</strong></td>
+          <td class="num"><strong>${formatRp(cfg.openingPending)}</strong></td>
+          <td class="num">-</td>
+          <td>-</td>
+        </tr>
+      `;
+
+      const rowsHTML = shown.map(row => {
+        const feeText = row.dFee === 0 ? "-" : formatRp(row.dFee);
+        const badgeCls = !row.active
+          ? "badge-archive"
+          : (row.kind === "pos"
+            ? (row.dPend > 0 ? "badge-pending" : (row.dSea > 0 ? "badge-seabank" : "badge-offline"))
+            : (row.source === "Cair Pending" ? "badge-seabank" : "badge-shopee"));
+        let actionBtn = "";
+        if (row.kind === "pos") {
+          actionBtn = `<button class="btn btn-outline btn-sm" onclick='reprintTx("${row.id}")'>Struk</button>`;
+        } else if (row.kind === "wallet") {
+          actionBtn = `<button class="btn btn-danger btn-sm" onclick='deleteWalletEntry("${row.id}")'>Hapus</button>`;
+        } else {
+          actionBtn = `<button class="btn btn-danger btn-sm" onclick='deleteCashflowEntry("${row.id}")'>Hapus</button>`;
+        }
+        return `
+          <tr class="${row.active ? "" : "row-archive"}">
+            <td>${escapeHtml(row.date)}</td>
+            <td><span class="badge ${badgeCls}">${escapeHtml(row.source)}${row.active ? "" : " • Arsip"}</span></td>
+            <td>${escapeHtml(row.note)}</td>
+            <td class="num ${row.dCash > 0 ? "text-green" : (row.dCash < 0 ? "text-danger" : "")}"><strong>${formatRpSigned(row.dCash)}</strong></td>
+            <td class="num ${row.dSea > 0 ? "text-green" : (row.dSea < 0 ? "text-danger" : "")}"><strong>${formatRpSigned(row.dSea)}</strong></td>
+            <td class="num ${row.dPend > 0 ? "text-amber" : (row.dPend < 0 ? "text-muted" : "")}"><strong>${formatRpSigned(row.dPend)}</strong></td>
+            <td class="num ${row.dFee > 0 ? "text-warm" : (row.dFee < 0 ? "text-green" : "")}">${feeText}</td>
+            <td style="white-space:nowrap;">${actionBtn}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const emptyRow = shown.length === 0
+        ? `<tr><td colspan="8" style="text-align:center; padding:18px; color:var(--text-muted);">Belum ada mutasi baru setelah tanggal cut-off.</td></tr>`
+        : "";
+
+      document.getElementById("walletTableBody").innerHTML = rowsHTML + emptyRow + openingRow;
+
+      updateWalletCheckDiff();
+      previewSettlementDiff();
+    }
+
+    function formatDiffLabel(label, rawVal, expected) {
+      if (rawVal === "") return { text: `${label}: -`, cls: "var(--text-muted)", diff: null };
+      const diff = Number(rawVal) - expected;
+      if (Math.round(diff) === 0) {
+        return { text: `${label}: KLOP (Rp 0)`, cls: "var(--accent-primary)", diff: 0 };
+      }
+      if (diff > 0) {
+        return { text: `${label}: LEBIH +${formatRp(diff)}`, cls: "var(--accent-amber)", diff };
+      }
+      return { text: `${label}: KURANG ${formatRp(diff)}`, cls: "var(--accent-danger)", diff };
+    }
+
+    function updateWalletCheckDiff() {
+      const ws = computeWalletState();
+      const cRaw = document.getElementById("wlCheckCash").value.trim();
+      const sRaw = document.getElementById("wlCheckSea").value.trim();
+      const pRaw = document.getElementById("wlCheckPending").value.trim();
+
+      const cRes = formatDiffLabel("Selisih Cash", cRaw, ws.cashBal);
+      const sRes = formatDiffLabel("Selisih SeaBank", sRaw, ws.seaBal);
+      const pRes = formatDiffLabel("Selisih Pending", pRaw, ws.pendBal);
+
+      const elC = document.getElementById("wlDiffCash");
+      const elS = document.getElementById("wlDiffSea");
+      const elP = document.getElementById("wlDiffPending");
+
+      elC.textContent = cRes.text; elC.style.color = cRes.cls;
+      elS.textContent = sRes.text; elS.style.color = sRes.cls;
+      elP.textContent = pRes.text; elP.style.color = pRes.cls;
+
+      const box = document.getElementById("wlDiffTotalBox");
+      const txt = document.getElementById("wlDiffTotalText");
+      const entered = [cRes.diff, sRes.diff, pRes.diff].filter(d => d !== null);
+      if (entered.length === 0) {
+        box.className = "wallet-diff-box";
+        txt.textContent = "Masukkan nominal asli untuk mencocokkan";
+        return;
+      }
+      const totDiff = entered.reduce((a, b) => a + b, 0);
+      if (Math.round(totDiff) === 0 && entered.every(d => Math.round(d) === 0)) {
+        box.className = "wallet-diff-box ok";
+        txt.textContent = "Semua cocok! Selisih Rp 0";
+      } else if (totDiff > 0) {
+        box.className = "wallet-diff-box warn";
+        txt.textContent = `Total selisih lebih +${formatRp(totDiff)}`;
+      } else {
+        box.className = "wallet-diff-box bad";
+        txt.textContent = `Total selisih kurang ${formatRp(totDiff)}`;
+      }
+    }
+
+    function resetWalletCheckInputs() {
+      document.getElementById("wlCheckCash").value = "";
+      document.getElementById("wlCheckSea").value = "";
+      document.getElementById("wlCheckPending").value = "";
+      updateWalletCheckDiff();
+    }
+
+    function fillAllPending() {
+      const ws = computeWalletState();
+      const rounded = Math.max(0, Math.round(ws.pendBal));
+      document.getElementById("wlSettlePending").value = rounded;
+      if (!document.getElementById("wlSettleReal").value) {
+        document.getElementById("wlSettleReal").value = rounded;
+      }
+      previewSettlementDiff();
+    }
+
+    function previewSettlementDiff() {
+      const pend = Number(document.getElementById("wlSettlePending").value) || 0;
+      const real = Number(document.getElementById("wlSettleReal").value) || 0;
+      const box = document.getElementById("wlSettlePreviewBox");
+      const txt = document.getElementById("wlSettlePreviewText");
+      if (pend <= 0 && real <= 0) {
+        box.className = "wallet-diff-box";
+        txt.textContent = "Rp 0";
+        return;
+      }
+      const diff = pend - real;
+      if (Math.round(diff) === 0) {
+        box.className = "wallet-diff-box ok";
+        txt.textContent = "Klop Rp 0 (tidak ada MDR / selisih tarif)";
+      } else if (diff > 0) {
+        box.className = "wallet-diff-box warn";
+        txt.textContent = `MDR / Potongan: ${formatRp(diff)}`;
+      } else {
+        box.className = "wallet-diff-box ok";
+        txt.textContent = `Koreksi tarif lebih rendah: +${formatRp(Math.abs(diff))}`;
+      }
+    }
+
+    function submitSettlement() {
+      const date = document.getElementById("wlSettleDate").value || getLocalDateStr();
+      const pendingClosed = Number(document.getElementById("wlSettlePending").value) || 0;
+      const realReceived = Number(document.getElementById("wlSettleReal").value) || 0;
+      const note = document.getElementById("wlSettleNote").value.trim() || "Pencairan ShopeeFood / QRIS ke SeaBank";
+
+      if (pendingClosed <= 0 || realReceived < 0) {
+        alert("Masukkan nominal pending yang ditutup (lebih dari Rp 0) dan nominal riil cair.");
+        return;
+      }
+
+      appState.walletLedger.unshift({
+        id: "wl_" + Date.now(),
+        date,
+        type: "settlement",
+        pendingClosed,
+        realReceived,
+        note
+      });
+
+      document.getElementById("wlSettlePending").value = "";
+      document.getElementById("wlSettleReal").value = "";
+      document.getElementById("wlSettleNote").value = "";
+      saveState();
+      refreshAllViews();
+    }
+
+    function addWalletMutation() {
+      const date = document.getElementById("wlMutDate").value || getLocalDateStr();
+      const type = document.getElementById("wlMutType").value;
+      const amount = Number(document.getElementById("wlMutAmount").value) || 0;
+      const note = document.getElementById("wlMutNote").value.trim();
+
+      if (amount <= 0) {
+        alert("Masukkan nominal mutasi lebih dari Rp 0.");
+        return;
+      }
+
+      const defaultNotes = {
+        withdraw: "Tarik tunai SeaBank ke Cash Fisik",
+        deposit: "Setor tunai Cash Fisik ke SeaBank",
+        seabank_in: "Bunga / receh masuk SeaBank",
+        cash_in: "Talangan / tambah Cash Fisik",
+        seabank_topup: "Talangan / tambah saldo SeaBank",
+        cash_out: "Koreksi keluar Cash Fisik",
+        seabank_out: "Koreksi keluar SeaBank"
+      };
+    appState.walletLedger.unshift({
+        id: "wl_" + Date.now(),
+        date,
+        type,
+        amount,
+        note: note || defaultNotes[type] || "Mutasi dompet"
+      });
+
+      document.getElementById("wlMutAmount").value = "";
+      document.getElementById("wlMutNote").value = "";
+      saveState();
+      refreshAllViews();
+    }
+
+    function deleteWalletEntry(id) {
+      if (!confirm("Hapus catatan mutasi/pencairan ini?")) return;
+      appState.walletLedger = appState.walletLedger.filter(w => w.id !== id);
+      saveState();
+      refreshAllViews();
+    }
+
+    function saveWalletOpening() {
+      appState.walletConfig = {
+        useCutoff: document.getElementById("wlUseCutoff").checked,
+        openingDate: document.getElementById("wlOpeningDate").value || "",
+        openingCash: Number(document.getElementById("wlOpeningCash").value) || 0,
+        openingSeaBank: Number(document.getElementById("wlOpeningSea").value) || 0,
+        openingPending: Number(document.getElementById("wlOpeningPending").value) || 0
+      };
+      saveState();
+      refreshAllViews();
+      alert("Saldo awal & tanggal cut-off berhasil disimpan!");
+    }
+
+    function exportWalletCSV() {
+      const ws = computeWalletState();
+      const cfg = ws.cfg;
+      const headers = ["Tanggal", "Status", "Sumber", "Keterangan", "Cash_Fisik", "SeaBank_Cair", "Pending_Cair", "Potongan_MDR"];
+      const rows = [
+        [cfg.openingDate || "-", "Saldo Awal", "Saldo Awal", csvCell(`Posisi penutupan ${cfg.openingDate || "awal"}`), Math.round(cfg.openingCash), Math.round(cfg.openingSeaBank), Math.round(cfg.openingPending), 0],
+        ...ws.entries.map(r => [
+          r.date,
+          r.active ? "Aktif" : "Arsip",
+          csvCell(r.source),
+          csvCell(r.note),
+          Math.round(r.dCash),
+          Math.round(r.dSea),
+          Math.round(r.dPend),
+          Math.round(r.dFee)
+        ])
+      ];
+      downloadCSV("Rekonsiliasi_CashFlow_Kedaisu.csv", headers, rows);
+    }
 
     // =========================================================================
-    // TAB 4: VARIANTS, HPP & RECIPE MANAGEMENT
+    // TAB 5: VARIANTS, HPP & RECIPE MANAGEMENT
     // =========================================================================
     function renderHPPTable() {
       const tbody = document.getElementById("hppTableBody");
+      const hppTh = document.getElementById("hppShopeeTh");
+      if (hppTh) hppTh.textContent = `Shopee ${appState.settings.shopeeCommPct}%`;
       const commReg = Number(appState.settings.shopeeCommPct) / 100;
       const commPrm = (Number(appState.settings.shopeeCommPct) + Number(appState.settings.promoAdPct)) / 100;
       const vcrBurden = 5000 * (Number(appState.settings.voucherSharePct) / 100);
@@ -3008,8 +3344,7 @@ function updateCartNote(idx, val) {
           `);
         });
       });
-
-      tbody.innerHTML = rows.join("");
+          tbody.innerHTML = rows.join("");
     }
     
     function showRecipeDetail(menuId, variantId) {
@@ -3185,7 +3520,7 @@ function updateCartNote(idx, val) {
             <input type="number" class="ve-off" value="${varObj.priceOffline}" step="500" />
           </div>
           <div>
-            <label>Harga Shopee 20% (Rp)</label>
+            <label>Harga Shopee ${appState.settings.shopeeCommPct}% (Rp)</label>
             <input type="number" class="ve-shp" value="${varObj.priceShopee}" step="500" />
           </div>
           <div>
@@ -3252,8 +3587,7 @@ function updateCartNote(idx, val) {
           manualHPP
         });
       });
-
-      if (variants.length === 0) {
+          if (variants.length === 0) {
         alert("Minimal harus ada 1 varian produk.");
         return;
       }
@@ -3390,8 +3724,9 @@ function updateCartNote(idx, val) {
       if (recordExp && totalPrice > 0) {
         appState.cashflow.unshift({
           id: "cf_" + Date.now(),
-          date: new Date().toISOString().slice(0, 10),
+          date: getLocalDateStr(),
           type: "out",
+          sourceFund: document.getElementById("restockSourceFund").value || "Cash Fisik",
           category: inv.category === "Kemasan" ? "Kemasan & Cetak Sticker" : "Belanja Bahan Baku",
           amount: totalPrice,
           note: `Restock ${inv.name} (+${addQty} ${inv.unit})`
@@ -3448,7 +3783,6 @@ function updateCartNote(idx, val) {
         addRecipeIngredientRow(id, 1);
       }
     }
-    
     // =========================================================================
     // TAB 6: SETTINGS & BACKUP
     // =========================================================================
@@ -3477,7 +3811,8 @@ function updateCartNote(idx, val) {
         shopeeCommPct: Number(document.getElementById("setShopeeCommPct").value) || 0,
         promoAdPct: Number(document.getElementById("setPromoAdPct").value) || 0,
         voucherSharePct: Number(document.getElementById("setVoucherSharePct").value) || 0,
-        capexTarget: Number(document.getElementById("setCapexTarget").value) || 0
+        capexTarget: Number(document.getElementById("setCapexTarget").value) || 0,
+        commMigrated25: true
       };
       saveState();
       refreshAllViews();
@@ -3489,7 +3824,7 @@ function updateCartNote(idx, val) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Backup_Kedaisu_POS_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Backup_Kedaisu_POS_${getLocalDateStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -3502,7 +3837,7 @@ function updateCartNote(idx, val) {
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed.menus || !parsed.inventory) throw new Error("Format file tidak valid");
-          normalizeMenus(parsed);
+          normalizeState(parsed);
           appState = parsed;
           saveState();
           refreshAllViews();
@@ -3540,7 +3875,10 @@ function updateCartNote(idx, val) {
     }
 
     // Boot app
-    document.getElementById("cfDateInput").value = new Date().toISOString().slice(0, 10);
+    const todayLocal = getLocalDateStr();
+    document.getElementById("cfDateInput").value = todayLocal;
+    document.getElementById("wlSettleDate").value = todayLocal;
+    document.getElementById("wlMutDate").value = todayLocal;
     refreshAllViews();
   </script>
 </body>
