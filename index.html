@@ -1013,7 +1013,17 @@
                 Belum ada item dipilih. Klik menu di sebelah kiri.
               </div>
             </div>
-
+            
+<div style="margin:10px 0 12px; padding:10px 12px; background:#faf8f5; border:1px solid var(--border-color); border-radius:8px;">
+  <label style="margin-bottom:6px;">Diskon Pesanan (Opsional)</label>
+  <div style="display:grid; grid-template-columns: 110px 1fr; gap:8px;">
+    <select id="cartDiscountType" onchange="renderCart()">
+      <option value="rp">Nominal (Rp)</option>
+      <option value="pct">Persen (%)</option>
+    </select>
+    <input type="number" id="cartDiscountValue" min="0" step="500" placeholder="Contoh: 5000 atau 10" oninput="renderCart()" />
+  </div>
+</div>
             <div id="cashTenderBox" style="margin-bottom:12px;">
               <label>Uang Tunai Diterima (Rp)</label>
               <input type="number" id="cashReceivedInput" placeholder="Masukkan nominal tunai..." oninput="renderCart()" />
@@ -1024,6 +1034,10 @@
                 <span>Subtotal Harga Jual</span>
                 <strong id="sumSubtotal">Rp 0</strong>
               </div>
+              <div class="summary-line text-danger" id="rowCartDiscount" style="display:none;">
+  <span id="lblCartDiscount">Diskon Pesanan</span>
+  <span id="sumCartDiscount">- Rp 0</span>
+</div>
               <div class="summary-line text-warm" id="rowPlatformFee" style="display:none;">
                 <span id="lblPlatformFee">Potongan Komisi Shopee</span>
                 <span id="sumPlatformFee">- Rp 0</span>
@@ -2499,8 +2513,8 @@ function updateCartNote(idx, val) {
 
     function clearCart() {
       cart = [];
-      document.getElementById("custNameInput").value = "";
-      document.getElementById("cashReceivedInput").value = "";
+      document.getElementById("cartDiscountType").value = "rp";
+      document.getElementById("cartDiscountValue").value = "";
       renderCart();
     }
 
@@ -2570,6 +2584,34 @@ function updateCartNote(idx, val) {
         totalHPP,
         netProfit
       };
+            const discType = document.getElementById("cartDiscountType")?.value || "rp";
+      const discRaw = Math.max(0, Number(document.getElementById("cartDiscountValue")?.value) || 0);
+      let discountAmount = discType === "pct"
+        ? subtotal * (Math.min(100, discRaw) / 100)
+        : discRaw;
+      discountAmount = Math.min(subtotal, discountAmount);
+      const finalTotal = Math.max(0, subtotal - discountAmount);
+      
+      // ... setelah platformFee & voucherBurden:
+      const netReceived = finalTotal - platformFee - voucherBurden;
+      const netProfit = netReceived - totalHPP;
+      
+      return {
+        detailedItems,
+        totalCups,
+        subtotal,
+        discountType: discType,
+        discountRaw: discRaw,
+        discountAmount,
+        finalTotal,
+        commPct,
+        platformFee,
+        voucherNominal,
+        voucherBurden,
+        netReceived,
+        totalHPP,
+        netProfit
+      };
     }
 
     function renderCart() {
@@ -2600,6 +2642,17 @@ function updateCartNote(idx, val) {
           `;
           box.appendChild(row);
         });
+        const rowDisc = document.getElementById("rowCartDiscount");
+if (calc.discountAmount > 0) {
+  rowDisc.style.display = "flex";
+  document.getElementById("lblCartDiscount").textContent =
+    calc.discountType === "pct" ? `Diskon (${calc.discountRaw}%)` : "Diskon Pesanan";
+  document.getElementById("sumCartDiscount").textContent = `- ${formatRp(calc.discountAmount)}`;
+} else {
+  rowDisc.style.display = "none";
+}
+
+document.getElementById("sumGrandTotal").textContent = formatRp(calc.finalTotal);
       }
 
       const calc = computeCartTotals();
