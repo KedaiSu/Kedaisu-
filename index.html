@@ -2527,7 +2527,7 @@ function updateCartNote(idx, val) {
       renderCart();
     }
 
-    function computeCartTotals() {
+      function computeCartTotals() {
       let subtotal = 0;
       let totalHPP = 0;
       let totalCups = 0;
@@ -2556,6 +2556,14 @@ function updateCartNote(idx, val) {
         };
       });
 
+      const discType = document.getElementById("cartDiscountType")?.value || "rp";
+      const discRaw = Math.max(0, Number(document.getElementById("cartDiscountValue")?.value) || 0);
+      let discountAmount = discType === "pct"
+        ? subtotal * (Math.min(100, discRaw) / 100)
+        : discRaw;
+      discountAmount = Math.min(subtotal, discountAmount);
+      const finalTotal = Math.max(0, subtotal - discountAmount);
+
       let commPct = 0;
       let voucherNominal = 0;
       let voucherBurden = 0;
@@ -2565,37 +2573,13 @@ function updateCartNote(idx, val) {
       } else if (activeChannel === "promo") {
         commPct = Number(appState.settings.shopeeCommPct) + Number(appState.settings.promoAdPct);
         voucherNominal = Number(document.getElementById("voucherCustomInput").value) || 0;
-        voucherBurden = subtotal > 0 ? voucherNominal * (Number(appState.settings.voucherSharePct) / 100) : 0;
+        voucherBurden = finalTotal > 0 ? voucherNominal * (Number(appState.settings.voucherSharePct) / 100) : 0;
       }
 
-      const platformFee = subtotal * (commPct / 100);
-      const netReceived = subtotal - platformFee - voucherBurden;
-      const netProfit = netReceived - totalHPP;
-
-      return {
-        detailedItems,
-        totalCups,
-        subtotal,
-        commPct,
-        platformFee,
-        voucherNominal,
-        voucherBurden,
-        netReceived,
-        totalHPP,
-        netProfit
-      };
-            const discType = document.getElementById("cartDiscountType")?.value || "rp";
-      const discRaw = Math.max(0, Number(document.getElementById("cartDiscountValue")?.value) || 0);
-      let discountAmount = discType === "pct"
-        ? subtotal * (Math.min(100, discRaw) / 100)
-        : discRaw;
-      discountAmount = Math.min(subtotal, discountAmount);
-      const finalTotal = Math.max(0, subtotal - discountAmount);
-      
-      // ... setelah platformFee & voucherBurden:
+      const platformFee = finalTotal * (commPct / 100);
       const netReceived = finalTotal - platformFee - voucherBurden;
       const netProfit = netReceived - totalHPP;
-      
+
       return {
         detailedItems,
         totalCups,
@@ -2614,8 +2598,10 @@ function updateCartNote(idx, val) {
       };
     }
 
-    function renderCart() {
+        function renderCart() {
       const box = document.getElementById("cartItemsContainer");
+      const calc = computeCartTotals();
+
       if (cart.length === 0) {
         box.innerHTML = `<div style="padding:28px 0; text-align:center; color:var(--text-muted); font-size:13.5px;">Belum ada item dipilih. Klik menu di sebelah kiri.</div>`;
       } else {
@@ -2629,7 +2615,7 @@ function updateCartNote(idx, val) {
           row.innerHTML = `
             <div class="cart-row-top">
               <div>
-                <div style="font-weight:700; font-size:14px;">${menu.name} <span style="font-size:12px; color:var(--accent-primary);">(${variant.name})</span></div>
+                <div style="font-weight:700; font-size:14px;">${escapeHtml(menu.name)} <span style="font-size:12px; color:var(--accent-primary);">(${escapeHtml(variant.name)})</span></div>
                 <div style="font-size:12px; color:var(--text-muted);">${formatRp(unitPrice)} × ${c.qty} = <strong>${formatRp(unitPrice * c.qty)}</strong></div>
               </div>
               <div class="cart-qty-ctrl">
@@ -2638,26 +2624,25 @@ function updateCartNote(idx, val) {
                 <button class="qty-btn" onclick="updateCartQty(${idx}, 1)">+</button>
               </div>
             </div>
-            <input class="cart-note-input" type="text" placeholder="Catatan (opsional: Less Ice, Normal Sugar...)" value="${c.note}" oninput="updateCartNote(${idx}, this.value)" />
+            <input class="cart-note-input" type="text" placeholder="Catatan (opsional: Less Ice, Normal Sugar...)" value="${escapeHtml(c.note)}" oninput="updateCartNote(${idx}, this.value)" />
           `;
           box.appendChild(row);
         });
-        const rowDisc = document.getElementById("rowCartDiscount");
-if (calc.discountAmount > 0) {
-  rowDisc.style.display = "flex";
-  document.getElementById("lblCartDiscount").textContent =
-    calc.discountType === "pct" ? `Diskon (${calc.discountRaw}%)` : "Diskon Pesanan";
-  document.getElementById("sumCartDiscount").textContent = `- ${formatRp(calc.discountAmount)}`;
-} else {
-  rowDisc.style.display = "none";
-}
-
-document.getElementById("sumGrandTotal").textContent = formatRp(calc.finalTotal);
       }
 
-      const calc = computeCartTotals();
       document.getElementById("sumSubtotal").textContent = formatRp(calc.subtotal);
-      document.getElementById("sumGrandTotal").textContent = formatRp(calc.subtotal);
+
+      const rowDisc = document.getElementById("rowCartDiscount");
+      if (calc.discountAmount > 0) {
+        rowDisc.style.display = "flex";
+        document.getElementById("lblCartDiscount").textContent =
+          calc.discountType === "pct" ? `Diskon (${calc.discountRaw}%)` : "Diskon Pesanan";
+        document.getElementById("sumCartDiscount").textContent = `- ${formatRp(calc.discountAmount)}`;
+      } else {
+        rowDisc.style.display = "none";
+      }
+
+      document.getElementById("sumGrandTotal").textContent = formatRp(calc.finalTotal);
       document.getElementById("sumNetReceived").textContent = formatRp(calc.netReceived);
       document.getElementById("sumProfitPreview").textContent = `HPP ${formatRp(calc.totalHPP)} • Laba ${formatRp(calc.netProfit)}`;
 
@@ -2677,8 +2662,8 @@ document.getElementById("sumGrandTotal").textContent = formatRp(calc.finalTotal)
         document.getElementById("sumPlatformFee").textContent = `- ${formatRp(calc.platformFee)}`;
         rowVcr.style.display = "flex";
         document.getElementById("sumVoucherFee").textContent = `- ${formatRp(calc.voucherBurden)}`;
-    }
-    
+      }
+
       const payMethod = document.getElementById("payMethodSelect").value;
       const cashBox = document.getElementById("cashTenderBox");
       const changeRow = document.getElementById("rowChangeDue");
@@ -2686,13 +2671,13 @@ document.getElementById("sumGrandTotal").textContent = formatRp(calc.finalTotal)
         cashBox.style.display = "block";
         changeRow.style.display = "flex";
         const cashIn = Number(document.getElementById("cashReceivedInput").value) || 0;
-        const change = cashIn > 0 ? Math.max(0, cashIn - calc.subtotal) : 0;
+        const change = cashIn > 0 ? Math.max(0, cashIn - calc.finalTotal) : 0;
         document.getElementById("sumChangeDue").textContent = formatRp(change);
       } else {
         cashBox.style.display = "none";
         changeRow.style.display = "none";
       }
-    }
+        }
     
     function checkoutTransaction() {
       if (cart.length === 0) {
